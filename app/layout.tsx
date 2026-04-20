@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { AppHeader } from "@/components/layout/app-header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const sans = Geist({
-  variable: "--font-sans",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
@@ -34,13 +34,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${sans.variable} h-full antialiased`}
+      className={`${inter.variable} ${dmSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex flex-col w-full h-full">
         <TooltipProvider>
-          <SidebarProvider>
+          <SidebarProvider
+            style={{ "--app-sidebar-width": "84px" } as React.CSSProperties}
+          >
             <AppSidebar />
-            <main className="w-full h-full flex flex-col">
+            <main className="w-full h-full flex flex-col pt-[48px] overflow-y-auto">
               <AppHeader />
               {children}
             </main>

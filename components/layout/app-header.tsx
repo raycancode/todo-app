@@ -4,7 +4,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "../ui/avatar";
 
 export function AppHeader() {
   return (
-    <header className="flex items-center justify-end w-full h-[48px] px-6 gap-[10px]">
+    <header className="fixed top-0 right-0 left-(--app-sidebar-width) z-10 flex h-[48px] items-center justify-end gap-[10px] bg-white px-6">
       <Avatar>
         <AvatarImage
           src="https://github.com/shadcn.png"

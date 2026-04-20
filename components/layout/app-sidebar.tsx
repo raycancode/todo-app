@@ -6,48 +6,39 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import {
-  LayoutGrid,
-  Users,
-  File,
-  Settings,
-  MessageCircleMore,
-  CircleQuestionMark,
-  LogOut,
-  type LucideIcon,
-} from "lucide-react";
+
 import { useRouter } from "next/navigation";
 
 type MenuItem = {
   name: string;
-  icon: LucideIcon;
+  icon: string;
   href: string;
 };
 
 const MENU: MenuItem[] = [
   {
     name: "Dashboard",
-    icon: LayoutGrid,
+    icon: "/icon/dashboard-square-01.svg",
     href: "#",
   },
   {
     name: "Files",
-    icon: File,
+    icon: "/icon/file-02.svg",
     href: "#",
   },
   {
     name: "Messages",
-    icon: MessageCircleMore,
+    icon: "/icon/bubble-chat.svg",
     href: "#",
   },
   {
     name: "Users",
-    icon: Users,
+    icon: "/icon/user-multiple.svg",
     href: "#",
   },
   {
     name: "Settings",
-    icon: Settings,
+    icon: "/icon/setting-01.svg",
     href: "#",
   },
 ];
@@ -56,17 +47,16 @@ export function AppSidebar() {
   const router = useRouter();
 
   return (
-    <Sidebar
-      collapsible="none"
-      className="bg-white h-full border-r border-[#E5E7EB]"
-    >
-      <SidebarContent className="flex h-full flex-col items-center justify-between py-4 px-4">
-        <div className="flex flex-col items-center gap-4">
-          <div className="flex items-center justify-center w-[40px] h-[40px] bg-[#2CBA7A] rounded-[8px] font-sans font-medium leading-[40px] text-center text-[#02532F]">
-            <span>C</span>
+    <Sidebar collapsible="none" className="bg-white h-full">
+      <SidebarContent className="flex h-fit flex-col items-center justify-between py-4 px-4">
+        <div className="flex flex-col items-center gap-[14px]">
+          <div className="flex items-center justify-center w-[52px] h-[52px]">
+            <span className="flex items-center justify-center w-[40px] h-[40px] text-[20px] bg-[#2CBA7A] rounded-[8px] font-sans font-medium leading-[40px] text-center text-[#02532F]">
+              C
+            </span>
           </div>
 
-          <SidebarMenu className="items-center gap-2">
+          <SidebarMenu className="items-center gap-[14px]">
             {MENU.map((item) => {
               const Icon = item.icon;
 
@@ -75,11 +65,11 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     type="button"
                     onClick={() => router.push(item.href)}
-                    className="h-[52px] w-[52px] justify-center p-0 cursor-pointer [&>svg]:!size-6"
+                    className="w-13 h-13 justify-center p-0 cursor-pointer"
                     tooltip={item.name}
                     title={item.name}
                   >
-                    <Icon className="h-[24px] w-[24px]" />
+                    <img src={Icon} alt={item.name} className="w-6 h-6" />
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               );
@@ -87,12 +77,12 @@ export function AppSidebar() {
           </SidebarMenu>
         </div>
 
-        <div className="flex flex-col items-center gap-2">
+        <div className="flex flex-col items-center gap-[14px]">
           <div className="flex items-center justify-center w-[52px] h-[52px]">
-            <CircleQuestionMark className="h-6 w-6" />
+            <img src="/icon/help-circle.svg" alt="Help" className="w-6 h-6" />
           </div>
           <div className="flex items-center justify-center w-[52px] h-[52px]">
-            <LogOut className="h-6 w-6" />
+            <img src="/icon/logout-03.svg" alt="Log Out" className="w-6 h-6" />
           </div>
         </div>
       </SidebarContent>
