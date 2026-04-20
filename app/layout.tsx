@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AppHeader } from "@/components/layout/app-header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const sans = Geist({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
@@ -25,9 +34,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex flex-col w-full h-full">
+        <TooltipProvider>
+          <SidebarProvider>
+            <AppSidebar />
+            <main className="w-full h-full flex flex-col">
+              <AppHeader />
+              {children}
+            </main>
+          </SidebarProvider>
+        </TooltipProvider>
+      </body>
     </html>
   );
 }
